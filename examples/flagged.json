@@ -1,0 +1,38 @@
+{
+  "folds": [
+    {
+      "id": "f1",
+      "train": [
+        "a",
+        "b"
+      ],
+      "evaluation": [
+        "c"
+      ]
+    },
+    {
+      "id": "f2",
+      "train": [
+        "a",
+        "c"
+      ],
+      "evaluation": [
+        "b"
+      ]
+    }
+  ],
+  "required_stages": [
+    "scaler"
+  ],
+  "fits": [
+    {
+      "fold": "f1",
+      "stage": "scaler",
+      "ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ]
+}

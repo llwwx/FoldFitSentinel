@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "folds": 2,
+    "fit_records": 2,
+    "violations": 0,
+    "missing_stages": 0
+  },
+  "details": {
+    "fits": [
+      {
+        "fold": "f1",
+        "stage": "scaler",
+        "fit_count": 2,
+        "outside_training": []
+      },
+      {
+        "fold": "f2",
+        "stage": "scaler",
+        "fit_count": 2,
+        "outside_training": []
+      }
+    ],
+    "violations": [],
+    "missing": []
+  }
+}
