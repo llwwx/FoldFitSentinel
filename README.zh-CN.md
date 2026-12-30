@@ -68,7 +68,7 @@ foldfitsentinel examples/flagged.json
 
 ## 工作原理
 
-folds 为各折声明 train 与 evaluation，required_stages 列出步骤，fits 记录 fold、stage 和 ids。每折每步仅允许一次非空训练子集拟合。
+将标准化器、插补器、特征选择器等拟合步骤所记录的样本 ID 与本折训练 ID 比较。允许使用训练集的非空子集。缺少必需步骤的记录和已观测到的训练集外拟合分开列出，两者都会导致检查失败。
 
 ## 集成示例
 
@@ -111,7 +111,7 @@ foldfitsentinel examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`folds` 中每折有唯一 `id`，`train` 和 `evaluation` 均须非空且互不重叠。`required_stages` 至少列出一个步骤。`fits` 每项包含已有的 `fold`、步骤 `stage` 和非空的 `ids`。同一折同一步骤限一条记录。各 ID 或步骤列表内均使用不重复的非空字符串。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -148,7 +148,7 @@ foldfitsentinel [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-工具核对导出记录，无法观察未记录的调用。
+不同折可以复用训练样本。检查只能依据导出的 ID，无法还原未记录的拟合调用、推断空间重叠或发现已冻结留出集的变动。
 
 ## 开发验证
 

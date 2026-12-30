@@ -68,7 +68,7 @@ foldfitsentinel examples/flagged.json
 
 ## How it works
 
-Check each recorded fit step (scaler, feature selection, imputation, learned transform, etc.) against the exact permitted training IDs of its fold. Require configured preprocessing stages per fold and distinguish missing evidence from observed outside-fold fits.
+Compare the sample IDs logged by each fitted scaler, imputer, feature selector or other learned transform with its fold’s training IDs. A nonempty training subset is allowed. Missing records for required stages and observed fits outside training appear separately. Both fail the audit.
 
 ## Integration
 
@@ -111,7 +111,7 @@ foldfitsentinel examples/clean.json --json > report.json
 
 ## Input and output
 
-folds [{id,train:[sample IDs],evaluation:[sample IDs]}]; required_stages list unique strings; fits [{fold,stage,ids:[sample IDs]}]. Fit subsets permitted but nonempty. Each fold/stage must occur exactly once.
+Each entry in `folds` needs a unique `id` and disjoint nonempty `train` and `evaluation` lists. List at least one stage in `required_stages`. Each `fits` record gives a known `fold`, a `stage` and nonempty `ids`. Each fold–stage pair can appear only once. Use unique nonempty strings within each ID or stage list.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -148,7 +148,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Requires logged sample IDs used by fitted transforms; cannot infer hidden fit calls. Folds may share training samples. Group comparisons use supplied IDs only. The tool cannot infer spatial overlap or track changes to a frozen holdout.
+Different folds may share training samples. This check depends on exported IDs and cannot recover hidden fit calls, infer spatial overlap or detect changes to a frozen holdout.
 
 ## Development
 
