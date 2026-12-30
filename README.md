@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="FoldFitSentinel · Catch preprocessing fitted on validation or test samples inside a fold." width="100%">
+<img src="assets/banner.svg" alt="FoldFitSentinel · Shared scene A crosses the train and evaluation split" width="100%">
 
-**Catch preprocessing fitted on validation or test samples inside a fold.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Trace preprocessing fits back to training samples and catch shared source groups across train and evaluation folds.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/FoldFitSentinel/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+Two non-overlapping patch IDs can still point to a single scene. Audit the source groups before trusting a scaler fitted only on training IDs.
 
 ## One minute · Distinct patches can still share a scene
 
@@ -40,13 +40,17 @@ python foldfitsentinel.py examples/shared_scene.json --json
 
 Map every training and evaluation sample to a nonempty group ID, such as a scene, patient or acquisition. Shared groups produce one violation per fold and group, even if a fit skipped the affected samples. Each fit lists affected sample IDs under `evaluation_group_ids`. Outside-training checks remain active. Group names are compared exactly within a fold. They cannot establish geographic independence.
 
+<img src="assets/demo.svg" alt="shared_scene.json · FoldFitSentinel terminal output and exit 1" width="100%">
+
 ## Why FoldFitSentinel?
 
 - A scaler sees evaluation IDs.
 - One fold skips a stage.
 - A fit record refers to the wrong partition.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · missing_stages" width="100%">
+<img src="assets/concept.svg" alt="Shared scene A crosses the train and evaluation split" width="100%">
+
+`patch1` and `patch2` are valid training IDs. Only `patch1` shares a group with the held-out `patch3`. The diagram shows **group membership**, independent of spatial distance.
 
 ## Quick start
 
@@ -63,8 +67,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 foldfitsentinel examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="FoldFitSentinel terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -151,6 +153,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Different folds may share training samples. This check depends on exported IDs and cannot recover hidden fit calls, infer spatial overlap or detect changes to a frozen holdout.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

@@ -1,28 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>FoldFitSentinel · Catch preprocessing fitted on validation or test samples inside a fold.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ff9cae" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ff9cae" text-anchor="start">CROSS  VALIDATION</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">FoldFitSentinel</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">Catch preprocessing fitted on validation or</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">test samples inside a fold.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ff9cae"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">missing_stages</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">FoldFitSentinel</title>
+<desc id="desc">Trace preprocessing fits back to training samples and catch shared source groups across train and evaluation folds.</desc>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#102d29"/>
+<rect x="0" y="0" width="377" height="280" rx="0" fill="#26493a"/>
+<path d="M0 23L65 0H255L193 62L108 111L0 156Z" fill="#46735d"/>
+<path d="M0 225Q83 192 131 198T378 93V280H0Z" fill="#536946"/>
+<path d="M266 0L221 84L250 118L186 199L208 280" fill="none" stroke="#102d29" stroke-width="23" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M266 0L221 84L250 118L186 199L208 280" fill="none" stroke="#58959a" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 0L0 280" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M47 0L47 280" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M94 0L94 280" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M141 0L141 280" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M188 0L188 280" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M235 0L235 280" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M282 0L282 280" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M329 0L329 280" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M376 0L376 280" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M0 0L376 0" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M0 40L376 40" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M0 80L376 80" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M0 120L376 120" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M0 160L376 160" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M0 200L376 200" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M0 240L376 240" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<path d="M0 280L376 280" fill="none" stroke="#f4f5e2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
+<rect x="47" y="40" width="94" height="80" rx="1" fill="none" stroke="#b7e699" stroke-width="4"/>
+<rect x="235" y="160" width="94" height="80" rx="1" fill="none" stroke="#ffaf81" stroke-width="4"/>
+<rect x="47" y="40" width="94" height="31" rx="0" fill="#b7e699"/>
+<text x="94" y="62" font-size="17" fill="#102d29" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">patch1</text>
+<rect x="235" y="160" width="94" height="31" rx="0" fill="#ffaf81"/>
+<text x="282" y="182" font-size="17" fill="#102d29" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">patch3</text>
+<text style="white-space:pre" x="421" y="59" font-size="15" fill="#b7e699" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">FOLD  f1   /   SCENE-A</text>
+<text x="416" y="139" font-size="54" fill="#f4f5e2" font-weight="700" font-family="Georgia,'Times New Roman','Songti SC','SimSun',serif">FoldFitSentinel</text>
+<text x="420" y="190" font-size="26" fill="#f4f5e2" font-weight="500">Separate patches, shared scene</text>
 </svg>

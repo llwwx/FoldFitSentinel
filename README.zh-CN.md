@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="FoldFitSentinel · 检查交叉验证中预处理拟合是否超出对应训练样本 ID" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="FoldFitSentinel · 场景 A 跨越训练和评估划分" width="100%">
 
-**检查交叉验证中预处理拟合是否超出对应训练样本 ID**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**追踪各折预处理实际拟合的样本，找出训练与评估划分之间共享的来源分组。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/FoldFitSentinel/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+两个不同的切片 ID 仍可能来自同一景影像。即使标准化器只用训练 ID 拟合，也应先核查训练与评估样本的来源分组。
 
 ## 一分钟上手 · 样本 ID 不同，仍可能来自同一景
 
@@ -40,13 +40,17 @@ python foldfitsentinel.py examples/shared_scene.json --json
 
 为每个训练和评估样本提供非空分组 ID，可用场景、受试者或采集批次。每折每个跨集合分组报一次，即使某次拟合未使用受影响的样本也会检查。各拟合记录的 `evaluation_group_ids` 列出涉及评估组的样本 ID。仍会检查训练范围之外的样本。组名仅在折内精确匹配，无法据此证明空间独立性。
 
+<img src="assets/demo.zh-CN.svg" alt="shared_scene.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 FoldFitSentinel
 
 - 标准化器看到了评估样本。
 - 某一折漏掉预处理步骤。
 - 拟合记录引用错误分区。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · missing_stages" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="场景 A 跨越训练和评估划分" width="100%">
+
+`patch1` 与 `patch2` 都属于训练集，其中只有 `patch1` 与留出的 `patch3` 同源。图示表达**分组归属**，不依据空间距离作判断。
 
 ## 快速开始
 
@@ -63,8 +67,6 @@ foldfitsentinel examples/clean.json --json
 ```bash
 foldfitsentinel examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="FoldFitSentinel 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -151,6 +153,8 @@ foldfitsentinel [-h] [--version] [--json] input
 不同折可以复用训练样本。检查只能依据导出的 ID，无法还原未记录的拟合调用、推断空间重叠或发现已冻结留出集的变动。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
