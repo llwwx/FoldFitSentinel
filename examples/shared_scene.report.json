@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "folds": 1,
+    "fit_records": 1,
+    "violations": 1,
+    "missing_stages": 0
+  },
+  "details": {
+    "fits": [
+      {
+        "fold": "f1",
+        "stage": "scaler",
+        "fit_count": 2,
+        "outside_training": [],
+        "evaluation_group_ids": [
+          "patch1"
+        ]
+      }
+    ],
+    "violations": [
+      {
+        "fold": "f1",
+        "reason": "group_overlap",
+        "group": "scene-A",
+        "training_ids": [
+          "patch1"
+        ],
+        "evaluation_ids": [
+          "patch3"
+        ]
+      }
+    ],
+    "missing": []
+  }
+}

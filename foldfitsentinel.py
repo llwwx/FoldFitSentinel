@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Catch preprocessing fitted on validation or test samples inside a fold."""
 
 from __future__ import annotations
 
@@ -51,6 +51,26 @@ PROJECT = "FoldFitSentinel"
 TAGLINE = "Catch preprocessing fitted on validation or test samples inside a fold."
 
 
+def _group_overlap(fold, train, evaluation, groups):
+    from collections import defaultdict
+
+    if (train | evaluation) - groups.keys():
+        raise ValueError(f"missing group assignments in fold {fold}")
+    left, right = defaultdict(list), defaultdict(list)
+    for name in sorted(train):
+        left[groups[name]].append(name)
+    for name in sorted(evaluation):
+        right[groups[name]].append(name)
+    for group in sorted(left.keys() & right.keys()):
+        yield {
+            "fold": fold,
+            "reason": "group_overlap",
+            "group": group,
+            "training_ids": left[group],
+            "evaluation_ids": right[group],
+        }
+
+
 def analyze(data, base_dir):
     def ids(v):
         if (
@@ -61,6 +81,13 @@ def analyze(data, base_dir):
             raise ValueError("invalid ID list")
         return set(v)
 
+    groups = data.get("groups")
+    if "groups" in data and (
+        not isinstance(groups, dict)
+        or any(not isinstance(x, str) or not x.strip() for pair in groups.items() for x in pair)
+    ):
+        raise ValueError("groups must map sample IDs to nonempty group IDs")
+    held_out = {}
     req = ids(data["required_stages"])
     folds = {}
     errors = []
@@ -75,6 +102,9 @@ def analyze(data, base_dir):
         if not isinstance(k, str) or not k or k in folds or not train or not ev or train & ev:
             raise ValueError("invalid fold")
         folds[k] = train
+        if groups is not None:
+            errors.extend(_group_overlap(k, train, ev, groups))
+            held_out[k] = {groups[x] for x in ev}
     if not folds:
         raise ValueError("need folds")
     for f in rows(data, "fits"):
@@ -95,6 +125,10 @@ def analyze(data, base_dir):
         out.append(
             {"fold": k, "stage": stage, "fit_count": len(samples), "outside_training": outside}
         )
+        if groups is not None:
+            out[-1]["evaluation_group_ids"] = sorted(
+                name for name in samples if groups.get(name) in held_out[k]
+            )
         if outside:
             errors.append({"fold": k, "stage": stage, "reason": "outside_training", "ids": outside})
     missing = sorted((k, s) for k in folds for s in req if (k, s) not in seen)
@@ -130,7 +164,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

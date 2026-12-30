@@ -12,6 +12,34 @@
 
 </div>
 
+## One minute · Distinct patches can still share a scene
+
+The scaler only sees training IDs, but `patch1` and held-out `patch3` both come from `scene-A`. Add a top-level `groups` map to detect the shared source.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python foldfitsentinel.py examples/shared_scene.json --json
+```
+
+[Input](examples/shared_scene.json) · [Full report](examples/shared_scene.report.json) · Exit `1` · `details.violations[0]`
+
+```json
+{
+  "fold": "f1",
+  "reason": "group_overlap",
+  "group": "scene-A",
+  "training_ids": [
+    "patch1"
+  ],
+  "evaluation_ids": [
+    "patch3"
+  ]
+}
+```
+
+Map every training and evaluation sample to a nonempty group ID, such as a scene, patient or acquisition. Shared groups produce one violation per fold and group, even if a fit skipped the affected samples. Each fit lists affected sample IDs under `evaluation_group_ids`. Outside-training checks remain active. Group names are compared exactly within a fold. They cannot establish geographic independence.
+
 ## Why FoldFitSentinel?
 
 - A scaler sees evaluation IDs.
@@ -120,7 +148,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Requires logged sample IDs used by fitted transforms; cannot infer hidden fit calls. Folds may share training samples. Not a geospatial group-split auditor or holdout-freeze tracker.
+Requires logged sample IDs used by fitted transforms; cannot infer hidden fit calls. Folds may share training samples. Group comparisons use supplied IDs only. The tool cannot infer spatial overlap or track changes to a frozen holdout.
 
 ## Development
 

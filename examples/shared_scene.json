@@ -1,0 +1,32 @@
+{
+  "folds": [
+    {
+      "id": "f1",
+      "train": [
+        "patch1",
+        "patch2"
+      ],
+      "evaluation": [
+        "patch3"
+      ]
+    }
+  ],
+  "required_stages": [
+    "scaler"
+  ],
+  "fits": [
+    {
+      "fold": "f1",
+      "stage": "scaler",
+      "ids": [
+        "patch1",
+        "patch2"
+      ]
+    }
+  ],
+  "groups": {
+    "patch1": "scene-A",
+    "patch2": "scene-B",
+    "patch3": "scene-A"
+  }
+}

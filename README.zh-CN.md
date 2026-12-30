@@ -12,6 +12,34 @@
 
 </div>
 
+## 一分钟上手 · 样本 ID 不同，仍可能来自同一景
+
+标准化器只接触训练集 ID，但 `patch1` 与留出的 `patch3` 都来自 `scene-A`。增加顶层 `groups` 映射即可定位同源泄漏。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python foldfitsentinel.py examples/shared_scene.json --json
+```
+
+[完整输入](examples/shared_scene.json) · [完整报告](examples/shared_scene.report.json) · 退出码 `1` · `details.violations[0]`
+
+```json
+{
+  "fold": "f1",
+  "reason": "group_overlap",
+  "group": "scene-A",
+  "training_ids": [
+    "patch1"
+  ],
+  "evaluation_ids": [
+    "patch3"
+  ]
+}
+```
+
+为每个训练和评估样本提供非空分组 ID，可用场景、受试者或采集批次。每折每个跨集合分组报一次，即使某次拟合未使用受影响的样本也会检查。各拟合记录的 `evaluation_group_ids` 列出涉及评估组的样本 ID。仍会检查训练范围之外的样本。组名仅在折内精确匹配，无法据此证明空间独立性。
+
 ## 为什么用 FoldFitSentinel
 
 - 标准化器看到了评估样本。
